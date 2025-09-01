@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Video Streaming Demo</title>
+  <style>
+    body { font-family: Arial; text-align: center; margin-top: 50px; }
+    video { width: 90%; max-width: 400px; border: 2px solid #333; border-radius: 8px; }
+    button { padding: 12px 20px; font-size: 18px; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <h1>Start Video Streaming</h1>
+  <video id="video" autoplay playsinline></video><br>
+  <button onclick="startVideo()">Start Video</button>
+
+  <script>
+    async function startVideo() {
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
+        document.getElementById('video').srcObject = stream;
+        console.log('Camera started');
+      } catch (error) {
+        alert('Camera access denied or not available.');
+        console.error(error);
+      }
+    }
+  </script>
+</body>
+</html>
